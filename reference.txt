@@ -1,0 +1,9 @@
+You want to check,				Classic sh [ ] style,				Modern bash [[ ]] style
+Numbers:						a > b,[ "$a" -gt "$b" ],			(( a > b )) or [[ $a -gt $b ]]
+Numbers:						a == b,"[ "$a" -eq "$b" ],			(( a == b )) or [[ $a -eq $b ]]
+Strings: equal,					[ "$s1" = "$s2" ]					[[ $s1 == "$s2" ]]
+Strings: starts with "error",	(not possible cleanly),				[[ $line == error* ]]
+Strings: contains "TODO",		(not easy),							[[ $text == *TODO* ]]
+Strings: matches regex,			(not possible),						[[ $email =~ ^[a-z]+@[a-z]+\.[a-z]+$ ]]
+Variable is empty,				[ -z "$var" ]						same or [[ -z $var ]]
+Variable is set & non-empty,	[ -n $var" ]						same or [[ $var ]]

@@ -1,0 +1,204 @@
+#!/bin/bash
+
+############################
+# 🧠 VARIABLES
+############################
+name="yeshey"
+age=22
+echo "$name"
+
+############################
+# 📥 USER INPUT
+############################
+read -p "Enter name: " user
+echo "Hello $user"
+
+############################
+# 🔢 NUMBERS & ARITHMETIC
+############################
+(( a = 10 ))
+(( b = 5 ))
+
+(( sum = a + b ))
+(( a++ ))
+(( b += 2 ))
+
+# comparisons
+(( a > b ))
+(( a < b ))
+(( a >= b ))
+(( a <= b ))
+(( a == b ))
+(( a != b ))
+
+############################
+# 🔤 STRINGS
+############################
+[[ $a == $b ]]
+[[ $a != $b ]]
+[[ $a < $b ]]
+[[ $a > $b ]]
+
+############################
+# 🔎 PATTERN MATCHING
+############################
+[[ $text == error* ]]     # starts with
+[[ $text == *error ]]     # ends with
+[[ $text == *error* ]]    # contains
+
+############################
+# 🔍 REGEX
+############################
+[[ $email =~ ^[a-z]+@[a-z]+\.[a-z]+$ ]]
+
+############################
+# 🔀 CONDITIONALS
+############################
+if [[ $age -gt 18 ]]; then
+  echo "Adult"
+elif [[ $age -eq 18 ]]; then
+  echo "Exactly 18"
+else
+  echo "Minor"
+fi
+
+############################
+# 🔗 LOGICAL OPERATORS
+############################
+[[ $a > 5 && $b < 10 ]]
+[[ $a == 1 || $b == 2 ]]
+[[ ! $a ]]
+
+############################
+# 📦 VARIABLE CHECK
+############################
+[[ -z $var ]]   # empty
+[[ -n $var ]]   # not empty
+[[ $var ]]      # also not empty
+
+############################
+# 📁 FILE TESTS
+############################
+[[ -f file ]]   # file exists
+[[ -d dir ]]    # directory exists
+[[ -e path ]]   # exists
+[[ -r file ]]   # readable
+[[ -w file ]]   # writable
+[[ -x file ]]   # executable
+[[ -s file ]]   # not empty
+
+############################
+# 🔁 LOOPS
+############################
+# for loop
+for i in 1 2 3; do
+  echo $i
+done
+
+# range loop
+for i in {1..5}; do
+  echo $i
+done
+
+# while loop
+x=0
+while [[ $x -lt 5 ]]; do
+  echo $x
+  ((x++))
+done
+
+############################
+# 📚 ARRAYS
+############################
+arr=(apple banana mango)
+
+echo "${arr[0]}"
+echo "${arr[@]}"
+echo "${#arr[@]}"
+
+############################
+# 🔧 FUNCTIONS
+############################
+greet() {
+  echo "Hello $1"
+}
+
+greet "Yeshey"
+
+############################
+# 🔄 COMMAND SUBSTITUTION
+############################
+now=$(date)
+echo "$now"
+
+############################
+# 🔀 CASE
+############################
+case $choice in
+  1) echo "One" ;;
+  2) echo "Two" ;;
+  *) echo "Other" ;;
+esac
+
+############################
+# 📖 READ FILE
+############################
+while read line; do
+  echo "$line"
+done < file.txt
+
+############################
+# 🔗 PIPES & FILTERS
+############################
+cat file.txt | grep "error"
+ps aux | grep firefox
+
+############################
+# 🧰 TEXT TOOLS
+############################
+cut -d ':' -f1 file
+awk '{print $1}'
+sed 's/old/new/'
+tr -d 'C'
+
+############################
+# 📊 EXIT STATUS
+############################
+echo $?   # last command status
+
+############################
+# 🎯 ARGUMENTS
+############################
+echo $1   # first arg
+echo $@   # all args
+echo $#   # count
+
+############################
+# 🐞 DEBUG
+############################
+set -x
+set +x
+
+############################
+# 🌦️ REAL EXAMPLE (WEATHER)
+############################
+read -p "Enter city: " city
+
+weather=$(curl -s wttr.in/$city?T)
+
+temp=$(echo "$weather" | grep -m 1 '°' | grep -Eo '-?[0-9]+°C')
+
+if [[ -z $temp ]]; then
+  echo "Could not fetch temperature"
+else
+  echo "Temperature in $city: $temp"
+fi
+
+############################
+# ⚡ QUICK REFERENCE
+############################
+# [[ $a == $b ]]        string compare
+# (( a > b ))           number compare
+# [[ $a == *txt* ]]     contains
+# [[ -z $a ]]           empty
+# [[ -f file ]]         file exists
